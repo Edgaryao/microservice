@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="asset/index.css">
+    <link rel="stylesheet" href="asset/index2.css">
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <title>Microservices IA</title>
+</head>
+
+<body>
+
+    <header id="acceuil">
+        <h3>veille </h3>
+
+        <nav>
+            <a href="#definition">Définition</a>
+            <a href="#fonctionnement">Fonctionnement</a>
+            <a href="#securite">securite</a>
+            <a href="#inconvenient">inconvenients</a>
+
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <p class="hero-tag">Veille · Groupe C · 2026</p>
+        <h1>Microservices IA<br> <span>Python 3 · FastAPI · PyMySQL</span> </h1>
+
+    </section>
+
+    <main>
+
+        <span class="section-label" id="definition">Définition</span>
+        <h1 class="section-title">C'est quoi un microservice </h1>
+
+
+        <img src="asset/images/micro.png" alt="Logo Hugging Face" width="300">
+        <p>Un microservice IA, c'est une petite application indépendante qui fait une seule tâche en utilisant l'IA.</p>
+        <p>Le mot clé c'est <strong>"micro"</strong> — petit, ciblé, indépendant.<br>Imagine que tu construis une appli
+            de vente en ligne . Tu pourrais tout mettre dans une seule grosse application — mais si cette application
+            plante, tout s'arrête.Avec les microservices, tu découpes en petits morceaux indépendants. Chaque morceau
+            fait une seule chose :
+            l'un analyse les prix, l'autre publie sur Telegram, l'autre gère les utilisateurs. Si le service Telegram
+            tombe en panne, les prix continuent d'être analysés normalement.</p>
+        <h2 id="pourquoi-microservices">Pourquoi utilise-t-on des microservices ?</h2>
+
+        <p>Les microservices permettent de structurer une application de manière modulaire et flexible.</p>
+
+        <ol>
+            <li>
+                <strong>Modularité</strong><br>
+                Chaque service fait une seule tâche, ce qui rend le code plus clair et facile à maintenir.
+                <em>Exemple :</em> un service pour les paiements, un autre pour les utilisateurs, un autre pour l'IA.
+            </li>
+
+            <li>
+                <strong>Scalabilité</strong><br>
+                On peut augmenter la puissance uniquement là où c’est nécessaire.
+                <em>Exemple :</em> ton service IA reçoit beaucoup de requêtes → tu le scales sans toucher aux autres
+                services.
+            </li>
+
+            <li>
+                <strong>Résilience</strong><br>
+                Si un microservice tombe, les autres continuent de fonctionner, réduisant les interruptions.
+            </li>
+
+            <li>
+                <strong>Déploiement indépendant</strong><br>
+                Modifier ou mettre à jour un service n’impacte pas les autres.
+                → Déploiement plus rapide et moins risqué.
+            </li>
+
+            <li>
+                <strong>Flexibilité technologique</strong><br>
+                Chaque microservice peut utiliser la technologie la plus adaptée.
+                <em>Exemple :</em> IA → Python/FastAPI, Front → React, Auth → Node.js.
+            </li>
+
+            <li>
+                <strong>Travail en équipe facilité</strong><br>
+                Différentes équipes peuvent travailler en parallèle sur différents services.
+                → Gain de temps important sur les gros projets.
+            </li>
+        </ol>
+
+        <p><strong>En résumé :</strong> les microservices rendent une application plus <strong>flexible</strong>,
+            <strong>scalable</strong>, <strong>robuste</strong> et <strong>facile à maintenir</strong>.</p>
+
+        <h2 id="fonctionnement"> comment ça fonctionne </h2>
+        <div class="container">
+            <p class="intro-text">Le flux complet d'une requête, de l'entrée HTTP jusqu'à la réponse JSON — en
+                passant par le LLM et la base de données.</p>
+        </div>
+
+        <!-- ÉTAPES -->
+        <div class="steps">
+            <div class="section-title">Le flux étape par étape</div>
+
+            <div class="step step-1">
+                <div class="step-left">
+                    <div class="step-num">1</div>
+                    <div class="step-line"></div>
+                </div>
+                <div class="step-body">
+                    <div class="step-title">Le client envoie une requête HTTP</div>
+                    <div class="step-desc">Ton appli mobile, ton site web, ou un autre service appelle le
+                        microservice via une URL.</div>
+                    <div class="step-code">POST /analyser-facture</div>
+                </div>
+            </div>
+
+            <div class="step step-2">
+                <div class="step-left">
+                    <div class="step-num">2</div>
+                    <div class="step-line"></div>
+                </div>
+                <div class="step-body">
+                    <div class="step-title">FastAPI reçoit et valide</div>
+                    <div class="step-desc">Il vérifie que les données envoyées sont correctes grâce à Pydantic.
+                        Si c'est bon, il continue. Sinon il renvoie une erreur 422.</div>
+                    <div class="step-code">{ "fichier": "facture.pdf", "user_id": 12 }</div>
+                </div>
+            </div>
+
+            <div class="step step-3">
+                <div class="step-left">
+                    <div class="step-num">3</div>
+                    <div class="step-line"></div>
+                </div>
+                <div class="step-body">
+                    <div class="step-title">PyMySQL lit la base de données</div>
+                    <div class="step-desc">Si besoin, on récupère des données existantes avant d'appeler l'IA —
+                        historique, contexte, préférences utilisateur.</div>
+                    <div class="step-code">SELECT * FROM factures WHERE user_id = 12</div>
+                </div>
+            </div>
+
+            <div class="step step-4">
+                <div class="step-left">
+                    <div class="step-num">4</div>
+                    <div class="step-line"></div>
+                </div>
+                <div class="step-body">
+                    <div class="step-title">Le LLM analyse (Groq / Claude)</div>
+                    <div class="step-desc">FastAPI construit un prompt avec les données et l'envoie au LLM.
+                        C'est ici que l'intelligence artificielle travaille.</div>
+                    <div class="step-code">prompt → "Extrais le montant, la date, le fournisseur..."</div>
+                </div>
+            </div>
+
+            <div class="step step-5">
+                <div class="step-left">
+                    <div class="step-num">5</div>
+                    <div class="step-line"></div>
+                </div>
+                <div class="step-body">
+                    <div class="step-title">PyMySQL sauvegarde le résultat</div>
+                    <div class="step-desc">La réponse de l'IA est enregistrée en base MySQL pour l'historique,
+                        les statistiques, ou un futur accès.</div>
+                    <div class="step-code">INSERT INTO resultats (montant, date, fournisseur) VALUES (...)</div>
+                </div>
+            </div>
+
+            <div class="step step-6">
+                <div class="step-left">
+                    <div class="step-num">6</div>
+                    <div class="step-line"></div>
+                </div>
+                <div class="step-body">
+                    <div class="step-title">FastAPI renvoie la réponse JSON</div>
+                    <div class="step-desc">Le client reçoit les données extraites par l'IA, prêtes à afficher ou
+                        utiliser dans l'application.</div>
+                </div>
+            </div>
+
+        </div>
+        <h2 class="securité">Securité</h2>
+        <p>Un microservice IA exposé en HTTP doit être protégé — sinon n'importe qui peut l'appeler, abuser du LLM
+            ou accéder à ta base de données.</p>
+
+        <p>Voici les principales mesures de sécurité à mettre en place :</p>
+
+        <ol>
+            <li>
+                <strong>Authentification</strong><br>
+                Exiger une clé API, un token JWT ou un système OAuth pour accéder au service. Sans mécanisme
+                d’authentification, ton endpoint est public et peut être utilisé par n’importe qui, y compris des
+                scripts automatisés.
+            </li>
+
+            <li>
+                <strong>Rate limiting</strong><br>
+                Limiter le nombre de requêtes par utilisateur ou par adresse IP. Cela permet d’éviter qu’un bot
+                envoie des centaines de requêtes en peu de temps et consomme tout ton quota LLM.
+            </li>
+
+            <li>
+                <strong>Validation des entrées</strong><br>
+                Ne jamais faire confiance aux données envoyées par l’utilisateur. Il faut valider, filtrer et
+                nettoyer chaque entrée (prompt, identifiants, paramètres) pour éviter les abus ou comportements
+                inattendus.
+            </li>
+
+            <li>
+                <strong>Requêtes SQL sécurisées</strong><br>
+                Toujours utiliser des requêtes paramétrées ou des ORM. Cela protège contre les injections SQL, par
+                exemple lorsqu’un utilisateur envoie <code>1 OR 1=1</code> pour accéder à toute la base de données.
+            </li>
+
+            <li>
+                <strong>Protection des clés API</strong><br>
+                Ne jamais exposer les clés (OpenAI, Groq, etc.) côté client. Elles doivent rester sur le serveur,
+                stockées dans des variables d’environnement comme <code>.env</code>.
+            </li>
+
+            <li>
+                <strong>Logs et monitoring</strong><br>
+                Mettre en place des logs pour suivre l’activité du service. Cela permet de détecter rapidement des
+                comportements suspects ou des tentatives d’abus.
+            </li>
+
+            <li>
+                <strong>Timeout et quotas</strong><br>
+                Limiter la durée des requêtes et le nombre d’appels au LLM. Cela évite les requêtes trop longues,
+                coûteuses ou malveillantes.
+            </li>
+        </ol>
+
+        <p><strong>En résumé :</strong> un microservice IA est une API classique avec un coût variable lié au LLM.
+            Sans sécurité, tu t’exposes à des fuites de données et à des coûts imprévus.</p>
+
+        <h2 class="inconvenient">Inconvenient et solution</h2>
+        <p>Un microservice IA présente des avantages, mais aussi plusieurs inconvénients qu’il faut anticiper.</p>
+
+        <p>Voici les principaux, avec leurs solutions :</p>
+
+        <ol>
+            <li>
+                <strong>Coût variable et imprévisible</strong><br>
+                Chaque appel au LLM a un coût. Une forte utilisation ou un abus peut faire exploser la facture.<br>
+                <em>Solution :</em> mettre en place des quotas par utilisateur, du rate limiting et surveiller les
+                dépenses avec des alertes.
+            </li>
+
+            <li>
+                <strong>Latence plus élevée</strong><br>
+                Les appels à un modèle IA sont plus lents qu’un traitement classique.<br>
+                <em>Solution :</em> utiliser du caching, des réponses asynchrones ou des files de traitement
+                (queues) pour améliorer l’expérience utilisateur.
+            </li>
+
+            <li>
+                <strong>Complexité supplémentaire</strong><br>
+                Ajouter un microservice IA complexifie l’architecture (gestion des prompts, erreurs, etc.).<br>
+                <em>Solution :</em> isoler le microservice, documenter clairement son fonctionnement et utiliser des
+                outils de monitoring.
+            </li>
+
+            <li>
+                <strong>Dépendance à un fournisseur externe</strong><br>
+                Ton service dépend d’une API tierce (OpenAI, Groq…), avec des risques de panne ou de changement de
+                prix.<br>
+                <em>Solution :</em> prévoir un fallback (autre fournisseur ou mode dégradé) et abstraire l’accès au
+                LLM.
+            </li>
+
+            <li>
+                <strong>Résultats non déterministes</strong><br>
+                Une même requête peut produire des réponses différentes.<br>
+                <em>Solution :</em> ajuster les paramètres (température), standardiser les prompts et ajouter des
+                validations côté serveur.
+            </li>
+
+            <li>
+                <strong>Risques de sécurité et d’abus</strong><br>
+                Le service peut être exploité sans protections adéquates.<br>
+                <em>Solution :</em> implémenter authentification, validation des entrées, rate limiting et
+                surveillance des logs.
+            </li>
+
+            <li>
+                <strong>Gestion des prompts délicate</strong><br>
+                Un prompt mal conçu donne de mauvais résultats.<br>
+                <em>Solution :</em> tester, versionner les prompts et utiliser des templates pour garantir la
+                cohérence.
+            </li>
+        </ol>
+
+        <p><strong>En résumé :</strong> un microservice IA est puissant, mais nécessite une gestion rigoureuse pour
+            maîtriser les coûts, la performance et la sécurité.</p>
+
+
+
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <h3>Veille · Serveur d'hébergement</h3>
+                <p>Veille — Groupe C</p>
+
+            </div>
+            <div>
+                <h3>Sections</h3>
+                <a href="#definition">Définition</a>
+                <a href="#fonctionnement">Fonctionnement</a>
+                <a href="#serveur">serveurs</a>
+                <a href="#hebergement">Hebergement</a>
+                <a href="#plateforme">Plateformes</a>
+            </div>
+            <div>
+                <h3>Contact</h3>
+                <a href="mailto:edgaryao2@gmail.com"><i class="fa-solid fa-envelope fa-sm"></i> edgaryao2@gmail.com</a>
+                <a href="tel:+2250500028163"><i class="fa-solid fa-phone fa-sm"></i> +225 05 000 28 163</a>
+                <a href="https://github.com/edgaryao" target="_blank"><i class="fa-brands fa-github fa-sm"></i>
+                    github.com/edgaryao</a>
+            </div>
+
+
+            <div class="footer-bottom">
+                <span>© 2026 Veille — Tous droits réservés</span>
+                <span class="back-top"><a href="#home"><i class="fa-solid fa-arrow-up"></i> Haut</a></span>
+            </div>
+    </footer>
+
+</body>
+
+</html>
